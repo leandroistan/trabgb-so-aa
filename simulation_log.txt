@@ -1,0 +1,364 @@
+
+[1m[97m╔═══════════════════════════════════════════════════════════════════════╗
+║          SIMULADOR DE PAGINAÇÃO VIRTUAL  —  UNISINOS / SO             ║
+║  Memória Principal : 64 KB  (8 frames × 8 KB)                         ║
+║  Memória Virtual   :  1 MB  (128 páginas × 8 KB)                      ║
+║  Processos leves   : threads Python com Lock (exclusão mútua)         ║
+║  Substituição      : Clock (Segunda Chance)                           ║
+╚═══════════════════════════════════════════════════════════════════════╝[0m
+
+[2mProcesso     │ Instrução  Endereço Virtual    Resultado[0m
+────────────────────────────────────────────────────────────────────────
+[P1 #01] | INSTR WRITE VA=0x00269E0  PG=019  OFF=2528
+  FALTA DE PÁGINA (page fault)
+  → frame livre 0 alocado
+  → página carregada: PA=0x009E0  byte=0x28( 40)  conteúdo=[P1|PG019]
+[P2 #01] | INSTR READ  VA=0x002C130  PG=022  OFF=0304
+  FALTA DE PÁGINA (page fault)
+  → frame livre 1 alocado
+  → página carregada: PA=0x02130  byte=0x3F( 63)  conteúdo=[P2|PG022]
+[P3 #01] | INSTR READ  VA=0x0097323  PG=075  OFF=4899
+  FALTA DE PÁGINA (page fault)
+  → frame livre 2 alocado
+  → página carregada: PA=0x05323  byte=0x72(114)  conteúdo=[P3|PG075]
+[P1 #02] | INSTR WRITE VA=0x000C5C7  PG=006  OFF=1479
+  FALTA DE PÁGINA (page fault)
+  → frame livre 3 alocado
+  → página carregada: PA=0x065C7  byte=0x75(117)  conteúdo=[P1|PG006]
+[P2 #02] | INSTR WRITE VA=0x000E250  PG=007  OFF=0592
+  FALTA DE PÁGINA (page fault)
+  → frame livre 4 alocado
+  → página carregada: PA=0x08250  byte=0x65(101)  conteúdo=[P2|PG007]
+[P3 #02] | INSTR READ  VA=0x00AF0E4  PG=087  OFF=4324
+  FALTA DE PÁGINA (page fault)
+  → frame livre 5 alocado
+  → página carregada: PA=0x0B0E4  byte=0x42( 66)  conteúdo=[P3|PG087]
+[P1 #03] | INSTR READ  VA=0x001818E  PG=012  OFF=0398
+  FALTA DE PÁGINA (page fault)
+  → frame livre 6 alocado
+  → página carregada: PA=0x0C18E  byte=0x66(102)  conteúdo=[P1|PG012]
+[P2 #03] | INSTR WRITE VA=0x00065BB  PG=003  OFF=1467
+  FALTA DE PÁGINA (page fault)
+  → frame livre 7 alocado
+  → página carregada: PA=0x0E5BB  byte=0x26( 38)  conteúdo=[P2|PG003]
+[P3 #03] | INSTR EXEC  VA=0x00294ED  PG=020  OFF=5357
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG019 → frame 0
+  → página carregada: PA=0x014ED  byte=0x33( 51)  conteúdo=[P3|PG020]
+[P1 #04] | INSTR WRITE VA=0x000ED90  PG=007  OFF=3472
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG022 → frame 1
+  → página carregada: PA=0x02D90  byte=0x25( 37)  conteúdo=[P1|PG007]
+[P2 #04] | INSTR EXEC  VA=0x0005BC4  PG=002  OFF=7108
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG075 → frame 2
+  → página carregada: PA=0x05BC4  byte=0x7C(124)  conteúdo=[P2|PG002]
+[P3 #04] | INSTR WRITE VA=0x00757FC  PG=058  OFF=6140
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG006 → frame 3
+  → página carregada: PA=0x077FC  byte=0x53( 83)  conteúdo=[P3|PG058]
+[P1 #05] | INSTR EXEC  VA=0x0036F67  PG=027  OFF=3943
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG007 → frame 4
+  → página carregada: PA=0x08F67  byte=0x47( 71)  conteúdo=[P1|PG027]
+[P2 #05] | INSTR EXEC  VA=0x0023519  PG=017  OFF=5401
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG087 → frame 5
+  → página carregada: PA=0x0B519  byte=0x6D(109)  conteúdo=[P2|PG017]
+[P3 #05] | INSTR EXEC  VA=0x0070AB9  PG=056  OFF=2745
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG012 → frame 6
+  → página carregada: PA=0x0CAB9  byte=0x45( 69)  conteúdo=[P3|PG056]
+[P1 #06] | INSTR READ  VA=0x001600A  PG=011  OFF=0010
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG003 → frame 7
+  → página carregada: PA=0x0E00A  byte=0x20( 32)  conteúdo=[P1|PG011]
+[P2 #06] | INSTR READ  VA=0x003A379  PG=029  OFF=0889
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG020 → frame 0
+  → página carregada: PA=0x00379  byte=0x51( 81)  conteúdo=[P2|PG029]
+[P3 #06] | INSTR WRITE VA=0x0075445  PG=058  OFF=5189
+  HIT    frame=3  PA=0x07445  byte=0x44( 68)  conteúdo=[P3|PG058]
+[P1 #07] | INSTR WRITE VA=0x006B0D5  PG=053  OFF=4309
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG007 → frame 1
+  → página carregada: PA=0x030D5  byte=0x32( 50)  conteúdo=[P1|PG053]
+[P2 #07] | INSTR EXEC  VA=0x0005CF8  PG=002  OFF=7416
+  HIT    frame=2  PA=0x05CF8  byte=0x5D( 93)  conteúdo=[P2|PG002]
+[P3 #07] | INSTR WRITE VA=0x003E615  PG=031  OFF=1557
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG027 → frame 4
+  → página carregada: PA=0x08615  byte=0x68(104)  conteúdo=[P3|PG031]
+[P1 #08] | INSTR READ  VA=0x003D9C1  PG=030  OFF=6593
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG017 → frame 5
+  → página carregada: PA=0x0B9C1  byte=0x60( 96)  conteúdo=[P1|PG030]
+[P2 #08] | INSTR EXEC  VA=0x001C0DB  PG=014  OFF=0219
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG056 → frame 6
+  → página carregada: PA=0x0C0DB  byte=0x61( 97)  conteúdo=[P2|PG014]
+[P3 #08] | INSTR READ  VA=0x009A719  PG=077  OFF=1817
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG011 → frame 7
+  → página carregada: PA=0x0E719  byte=0x6C(108)  conteúdo=[P3|PG077]
+[P1 #09] | INSTR READ  VA=0x006CAD4  PG=054  OFF=2772
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG002 → frame 2
+  → página carregada: PA=0x04AD4  byte=0x2A( 42)  conteúdo=[P1|PG054]
+[P2 #09] | INSTR EXEC  VA=0x00249A3  PG=018  OFF=2467
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG058 → frame 3
+  → página carregada: PA=0x069A3  byte=0x35( 53)  conteúdo=[P2|PG018]
+[P3 #09] | INSTR WRITE VA=0x007D8D0  PG=062  OFF=6352
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG029 → frame 0
+  → página carregada: PA=0x018D0  byte=0x3F( 63)  conteúdo=[P3|PG062]
+[P1 #10] | INSTR READ  VA=0x001FB17  PG=015  OFF=6935
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG053 → frame 1
+  → página carregada: PA=0x03B17  byte=0x4D( 77)  conteúdo=[P1|PG015]
+[P2 #10] | INSTR EXEC  VA=0x002F831  PG=023  OFF=6193
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG031 → frame 4
+  → página carregada: PA=0x09831  byte=0x30( 48)  conteúdo=[P2|PG023]
+[P3 #10] | INSTR READ  VA=0x003775A  PG=027  OFF=5978
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG030 → frame 5
+  → página carregada: PA=0x0B75A  byte=0x61( 97)  conteúdo=[P3|PG027]
+[P1 #11] | INSTR READ  VA=0x000FD63  PG=007  OFF=7523
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG014 → frame 6
+  → página carregada: PA=0x0DD63  byte=0x7B(123)  conteúdo=[P1|PG007]
+[P2 #11] | INSTR WRITE VA=0x0003E65  PG=001  OFF=7781
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG077 → frame 7
+  → página carregada: PA=0x0FE65  byte=0x78(120)  conteúdo=[P2|PG001]
+[P3 #11] | INSTR WRITE VA=0x0017397  PG=011  OFF=5015
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG054 → frame 2
+  → página carregada: PA=0x05397  byte=0x4F( 79)  conteúdo=[P3|PG011]
+[P1 #12] | INSTR EXEC  VA=0x00658CD  PG=050  OFF=6349
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG018 → frame 3
+  → página carregada: PA=0x078CD  byte=0x59( 89)  conteúdo=[P1|PG050]
+[P2 #12] | INSTR READ  VA=0x0011A99  PG=008  OFF=6809
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG062 → frame 0
+  → página carregada: PA=0x01A99  byte=0x7B(123)  conteúdo=[P2|PG008]
+[P3 #12] | INSTR READ  VA=0x00AEBA2  PG=087  OFF=2978
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG015 → frame 1
+  → página carregada: PA=0x02BA2  byte=0x5A( 90)  conteúdo=[P3|PG087]
+[P1 #13] | INSTR READ  VA=0x003898D  PG=028  OFF=2445
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG023 → frame 4
+  → página carregada: PA=0x0898D  byte=0x79(121)  conteúdo=[P1|PG028]
+[P2 #13] | INSTR READ  VA=0x00362CE  PG=027  OFF=0718
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG027 → frame 5
+  → página carregada: PA=0x0A2CE  byte=0x31( 49)  conteúdo=[P2|PG027]
+[P3 #13] | INSTR WRITE VA=0x00B2BDA  PG=089  OFF=3034
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG007 → frame 6
+  → página carregada: PA=0x0CBDA  byte=0x3B( 59)  conteúdo=[P3|PG089]
+[P1 #14] | INSTR READ  VA=0x002217B  PG=017  OFF=0379
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG001 → frame 7
+  → página carregada: PA=0x0E17B  byte=0x74(116)  conteúdo=[P1|PG017]
+[P2 #14] | INSTR EXEC  VA=0x003022C  PG=024  OFF=0556
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG011 → frame 2
+  → página carregada: PA=0x0422C  byte=0x45( 69)  conteúdo=[P2|PG024]
+[P3 #14] | INSTR EXEC  VA=0x00A4CBB  PG=082  OFF=3259
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG050 → frame 3
+  → página carregada: PA=0x06CBB  byte=0x76(118)  conteúdo=[P3|PG082]
+[P1 #15] | INSTR WRITE VA=0x006B4CB  PG=053  OFF=5323
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG008 → frame 0
+  → página carregada: PA=0x014CB  byte=0x31( 49)  conteúdo=[P1|PG053]
+[P2 #15] | INSTR WRITE VA=0x002DDED  PG=022  OFF=7661
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG087 → frame 1
+  → página carregada: PA=0x03DED  byte=0x70(112)  conteúdo=[P2|PG022]
+[P3 #15] | INSTR WRITE VA=0x0062D88  PG=049  OFF=3464
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG028 → frame 4
+  → página carregada: PA=0x08D88  byte=0x20( 32)  conteúdo=[P3|PG049]
+[P1 #16] | INSTR READ  VA=0x001E27A  PG=015  OFF=0634
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG027 → frame 5
+  → página carregada: PA=0x0A27A  byte=0x35( 53)  conteúdo=[P1|PG015]
+[P2 #16] | INSTR WRITE VA=0x0033040  PG=025  OFF=4160
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG089 → frame 6
+  → página carregada: PA=0x0D040  byte=0x4C( 76)  conteúdo=[P2|PG025]
+[P3 #16] | INSTR EXEC  VA=0x00595B8  PG=044  OFF=5560
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG017 → frame 7
+  → página carregada: PA=0x0F5B8  byte=0x55( 85)  conteúdo=[P3|PG044]
+[P1 #17] | INSTR EXEC  VA=0x004EF8A  PG=039  OFF=3978
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG024 → frame 2
+  → página carregada: PA=0x04F8A  byte=0x47( 71)  conteúdo=[P1|PG039]
+[P2 #17] | INSTR EXEC  VA=0x0006B28  PG=003  OFF=2856
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG082 → frame 3
+  → página carregada: PA=0x06B28  byte=0x7A(122)  conteúdo=[P2|PG003]
+[P3 #17] | INSTR WRITE VA=0x00BBA6E  PG=093  OFF=6766
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG053 → frame 0
+  → página carregada: PA=0x01A6E  byte=0x7D(125)  conteúdo=[P3|PG093]
+[P1 #18] | INSTR EXEC  VA=0x002E441  PG=023  OFF=1089
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG022 → frame 1
+  → página carregada: PA=0x02441  byte=0x3E( 62)  conteúdo=[P1|PG023]
+[P2 #18] | INSTR EXEC  VA=0x0034D86  PG=026  OFF=3462
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG049 → frame 4
+  → página carregada: PA=0x08D86  byte=0x6E(110)  conteúdo=[P2|PG026]
+[P3 #18] | INSTR EXEC  VA=0x00B0E02  PG=088  OFF=3586
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG015 → frame 5
+  → página carregada: PA=0x0AE02  byte=0x4F( 79)  conteúdo=[P3|PG088]
+[P1 #19] | INSTR READ  VA=0x0030185  PG=024  OFF=0389
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG025 → frame 6
+  → página carregada: PA=0x0C185  byte=0x6F(111)  conteúdo=[P1|PG024]
+[P2 #19] | INSTR EXEC  VA=0x001A66A  PG=013  OFF=1642
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG044 → frame 7
+  → página carregada: PA=0x0E66A  byte=0x54( 84)  conteúdo=[P2|PG013]
+[P3 #19] | INSTR EXEC  VA=0x006E94A  PG=055  OFF=2378
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG039 → frame 2
+  → página carregada: PA=0x0494A  byte=0x58( 88)  conteúdo=[P3|PG055]
+[P1 #20] | INSTR WRITE VA=0x0018F13  PG=012  OFF=3859
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG003 → frame 3
+  → página carregada: PA=0x06F13  byte=0x2E( 46)  conteúdo=[P1|PG012]
+[P2 #20] | INSTR EXEC  VA=0x0008645  PG=004  OFF=1605
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG093 → frame 0
+  → página carregada: PA=0x00645  byte=0x22( 34)  conteúdo=[P2|PG004]
+[P3 #20] | INSTR READ  VA=0x0056CBD  PG=043  OFF=3261
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG023 → frame 1
+  → página carregada: PA=0x02CBD  byte=0x65(101)  conteúdo=[P3|PG043]
+[P1 #21] | INSTR EXEC  VA=0x001012F  PG=008  OFF=0303
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG026 → frame 4
+  → página carregada: PA=0x0812F  byte=0x70(112)  conteúdo=[P1|PG008]
+[P2 #21] | INSTR EXEC  VA=0x0020A47  PG=016  OFF=2631
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG088 → frame 5
+  → página carregada: PA=0x0AA47  byte=0x48( 72)  conteúdo=[P2|PG016]
+[P3 #21] | INSTR READ  VA=0x0062640  PG=049  OFF=1600
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG024 → frame 6
+  → página carregada: PA=0x0C640  byte=0x73(115)  conteúdo=[P3|PG049]
+[P1 #22] | INSTR EXEC  VA=0x000F420  PG=007  OFF=5152
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG013 → frame 7
+  → página carregada: PA=0x0F420  byte=0x2D( 45)  conteúdo=[P1|PG007]
+[P2 #22] | INSTR EXEC  VA=0x0028C2C  PG=020  OFF=3116
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG055 → frame 2
+  → página carregada: PA=0x04C2C  byte=0x4C( 76)  conteúdo=[P2|PG020]
+[P3 #22] | INSTR EXEC  VA=0x005FAEE  PG=047  OFF=6894
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG012 → frame 3
+  → página carregada: PA=0x07AEE  byte=0x5F( 95)  conteúdo=[P3|PG047]
+[P1 #23] | INSTR EXEC  VA=0x0034B9B  PG=026  OFF=2971
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG004 → frame 0
+  → página carregada: PA=0x00B9B  byte=0x4A( 74)  conteúdo=[P1|PG026]
+[P2 #23] | INSTR READ  VA=0x003E684  PG=031  OFF=1668
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG043 → frame 1
+  → página carregada: PA=0x02684  byte=0x30( 48)  conteúdo=[P2|PG031]
+[P3 #23] | INSTR EXEC  VA=0x008FF62  PG=071  OFF=8034
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG008 → frame 4
+  → página carregada: PA=0x09F62  byte=0x28( 40)  conteúdo=[P3|PG071]
+[P1 #24] | INSTR WRITE VA=0x006D76B  PG=054  OFF=5995
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P2|PG016 → frame 5
+  → página carregada: PA=0x0B76B  byte=0x4D( 77)  conteúdo=[P1|PG054]
+[P2 #24] | INSTR READ  VA=0x0029C05  PG=020  OFF=7173
+  HIT    frame=2  PA=0x05C05  byte=0x7B(123)  conteúdo=[P2|PG020]
+[P3 #24] | INSTR READ  VA=0x0043DE7  PG=033  OFF=7655
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG049 → frame 6
+  → página carregada: PA=0x0DDE7  byte=0x6F(111)  conteúdo=[P3|PG033]
+[P1 #25] | INSTR WRITE VA=0x007731A  PG=059  OFF=4890
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG007 → frame 7
+  → página carregada: PA=0x0F31A  byte=0x23( 35)  conteúdo=[P1|PG059]
+[P2 #25] | INSTR WRITE VA=0x0037F50  PG=027  OFF=8016
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P3|PG047 → frame 3
+  → página carregada: PA=0x07F50  byte=0x78(120)  conteúdo=[P2|PG027]
+[P3 #25] | INSTR READ  VA=0x0085B8C  PG=066  OFF=7052
+  FALTA DE PÁGINA (page fault)
+  → Clock: substituiu P1|PG026 → frame 0
+  → página carregada: PA=0x01B8C  byte=0x32( 50)  conteúdo=[P3|PG066]
+  Simulação concluída em 111.87s
+────────────────────────────────────────────────────────────────────────
+  PROCESSOS LEVES
+────────────────────────────────────────────────────────────────────────
+  Processo       Tamanho (bytes)   Tamanho (KB)
+  P1                     524,288        512.00
+  P2                     262,144        256.00
+  P3                     786,432        768.00
+────────────────────────────────────────────────────────────────────────
+  ESTATÍSTICAS GLOBAIS
+────────────────────────────────────────────────────────────────────────
+  Instruções geradas: 75
+  Hits             : 3
+  Page Faults      : 72
+  Substituições    : 64 (algoritmo Clock)
+  Taxa de hit      : 4.0%
+────────────────────────────────────────────────────────────────────────
+  ESTADO FINAL DA MEMÓRIA PRINCIPAL  (64 KB / 8 frames de 8 KB)
+────────────────────────────────────────────────────────────────────────
+  Frame  Status    Processo  Página  ref_bit
+      0  OCUPADO   P3        PG066    1
+      1  OCUPADO   P2        PG031    0
+      2  OCUPADO   P2        PG020    0
+      3  OCUPADO   P2        PG027    1
+      4  OCUPADO   P3        PG071    0
+      5  OCUPADO   P1        PG054    0
+      6  OCUPADO   P3        PG033    0
+      7  OCUPADO   P1        PG059    0
+────────────────────────────────────────────────────────────────────────
+  TABELA DE PÁGINAS  —  P1  (tamanho: 524,288 bytes)
+────────────────────────────────────────────────────────────────────────
+  Página  Frame  ref_bit
+  PG054        5    0
+  PG059        7    0
+────────────────────────────────────────────────────────────────────────
+  TABELA DE PÁGINAS  —  P2  (tamanho: 262,144 bytes)
+────────────────────────────────────────────────────────────────────────
+  Página  Frame  ref_bit
+  PG020        2    0
+  PG027        3    1
+  PG031        1    0
+────────────────────────────────────────────────────────────────────────
+  TABELA DE PÁGINAS  —  P3  (tamanho: 786,432 bytes)
+────────────────────────────────────────────────────────────────────────
+  Página  Frame  ref_bit
+  PG033        6    0
+  PG066        0    1
+  PG071        4    0
+────────────────────────────────────────────────────────────────────────
+  CONFIGURAÇÃO DO SISTEMA FICTÍCIO
+────────────────────────────────────────────────────────────────────────
+  Memória principal : 64 KB  →  8 frames de 8 KB
+  Memória virtual   : 1 MB   →  128 páginas de 8 KB
+  Endereçamento VA  : 7 bits (página) + 13 bits (offset) = 20 bits totais
+  Algoritmo         : Clock (Segunda Chance) — não é FIFO nem LRU
+  Processos leves   : 3 threads Python (threading.Thread)
+  Exclusão mútua    : threading.Lock na MMU
+  Linguagem         : Python 3.x
+  Log salvo em: simulation_log.txt

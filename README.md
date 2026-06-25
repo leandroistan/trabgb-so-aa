@@ -156,3 +156,12 @@ Processo
 | 8 | Carregamento com frame livre e atualização da tabela | Caminho A em `MMU.translate()` |
 | 9 | Algoritmo de substituição (Clock) | `MMU._clock_replace()` em `mmu.py` |
 | 10 | Visualização dos resultados | Saída em tempo real + relatório final + log |
+
+---
+
+## Demonstração em Vídeo
+
+https://github.com/user-attachments/assets/259237e4-b812-4c51-a66f-cf8d51175223
+
+
+

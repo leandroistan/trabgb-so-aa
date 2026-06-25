@@ -80,14 +80,6 @@ Saída gerada:
 
 ## Algoritmo de Substituição: Clock (Segunda Chance)
 
-**Por que Clock e não FIFO ou LRU?**
-
-| Algoritmo | Critério de substituição | Custo |
-|---|---|---|
-| FIFO | Mais antiga na memória | O(1), mas ignora recência de uso |
-| LRU | Menos recentemente usada | Precisa rastrear timestamps de todos os acessos |
-| **Clock** | Primeira com `ref_bit = 0` | O(n) no pior caso, sem timestamps |
-
 **Como funciona:**
 
 1. Cada frame possui um `ref_bit` (0 ou 1).

@@ -1,7 +1,7 @@
 # Simulador de Paginação Virtual
 
 **Disciplina:** Análise e Aplicação de Sistemas Operacionais — UNISINOS  
-**Trabalho Prático II**
+**Trabalho Prático GB**
 
 ---
 

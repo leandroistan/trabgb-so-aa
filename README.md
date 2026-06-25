@@ -135,7 +135,7 @@ Processo
 ## Por que Python?
 
 - **`threading`** nativo atende diretamente ao requisito de *processos leves*
-- **`threading.Lock`** implementa exclusão mútua real na MMU — condição de corrida demonstrável
+- **`threading.Lock`** implementa exclusão mútua real na MMU
 - Legibilidade do código favorece a **apresentação oral** (critério 1 da avaliação)
 - Sem exigência de performance de hardware real: Python é a linguagem ideal para **simulação didática**
 - Estruturas nativas (`list`, `dict`) modelam frames e tabela de páginas de forma direta e auditável
